@@ -20,3 +20,39 @@ html {
 body {
   margin-bottom: 60px;
 }
+
+.nfl-teams-table th,
+.nfl-teams-table td {
+  border-right: 1px solid #dee2e6;
+}
+
+.nfl-teams-table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.nfl-teams-table th:nth-child(1),
+.nfl-teams-table td:nth-child(1),
+.nfl-teams-table th:nth-child(2),
+.nfl-teams-table td:nth-child(2) {
+  width: 20%;
+}
+
+.nfl-teams-table th:nth-child(3),
+.nfl-teams-table td:nth-child(3) {
+  width: 60%;
+}
+
+.nfl-teams-table td {
+  overflow-wrap: break-word;
+}
+
+.nfl-teams-table th:last-child,
+.nfl-teams-table td:last-child {
+  border-right: 0;
+}
+
+.nfl-teams-table .team-name-cell {
+  background-color: #f8f9fa;
+  background-color: color-mix(in srgb, var(--team-color) 79%, white);
+}

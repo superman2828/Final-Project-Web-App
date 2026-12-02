@@ -1,70 +1,93 @@
-@model List<Teams>
+@model IEnumerable<Final_Project_Web_App.Models.Teams>
+
 @{
     ViewData["Title"] = "NFL Teams";
-    int? selectedConference = ViewBag.SelectedConference;
-    int? selectedDivision = ViewBag.SelectedDivision;
+    var conferenceFilter = ViewData["ConferenceFilter"] as string;
+    var divisionFilter = ViewData["DivisionFilter"] as string;
+    var teamColors = new Dictionary<string, string>
+    {
+        ["Arizona Cardinals"] = "#97233F",
+        ["Atlanta Falcons"] = "#A71930",
+        ["Baltimore Ravens"] = "#241773",
+        ["Buffalo Bills"] = "#00338D",
+        ["Carolina Panthers"] = "#0085CA",
+        ["Chicago Bears"] = "#0B162A",
+        ["Cincinnati Bengals"] = "#FB4F14",
+        ["Cleveland Browns"] = "#311D00",
+        ["Dallas Cowboys"] = "#003594",
+        ["Denver Broncos"] = "#FB4F14",
+        ["Detroit Lions"] = "#0076B6",
+        ["Green Bay Packers"] = "#203731",
+        ["Houston Texans"] = "#03202F",
+        ["Indianapolis Colts"] = "#002C5F",
+        ["Jacksonville Jaguars"] = "#006778",
+        ["Kansas City Chiefs"] = "#E31837",
+        ["LA Chargers"] = "#0080C6",
+        ["Las Vegas Raiders"] = "#A5ACAF",
+        ["Los Angeles Rams"] = "#003594",
+        ["Miami Dolphins"] = "#008E97",
+        ["Minnesota Vikings"] = "#4F2683",
+        ["New England Patriots"] = "#002244",
+        ["New Orleans Saints"] = "#D3BC8D",
+        ["New York Giants"] = "#0B2265",
+        ["New York Jets"] = "#125740",
+        ["Philadelphia Eagles"] = "#004C54",
+        ["Pittsburgh Steelers"] = "#FFB612",
+        ["San Francisco 49ers"] = "#AA0000",
+        ["Seattle Seahawks"] = "#69BE28",
+        ["Tampa Bay Buccaneers"] = "#D50A0A",
+        ["Tennessee Titans"] = "#4B92DB",
+        ["Washington Commanders"] = "#5A1414"
+    };
 }
 
-<h1>NFL Teams</h1>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>NFL Teams</h1>
+    <span class="text-muted">@Model.Count() teams</span>
+</div>
 
-<form method="get" asp-action="Index" class="row g-2 align-items-end mb-3">
-    <div class="col-auto">
-        <label for="conferenceId" class="form-label">Conference</label>
-        <select id="conferenceId" name="conferenceId" class="form-select">
-            <option value="">All conferences</option>
-            @foreach (var c in (List<Conference>)ViewBag.Conferences)
-            {
-                <option value="@c.conferenceId" selected="@(c.conferenceId == selectedConference)">@c.ConferenceName</option>
-            }
-        </select>
+<div class="mb-4">
+    <div class="btn-group mb-3 me-2" role="group" aria-label="Filter by conference">
+        <a class="btn @(string.IsNullOrEmpty(conferenceFilter) ? "btn-primary" : "btn-outline-primary")"
+           asp-controller="Teams" asp-action="Index" asp-route-division="@divisionFilter">All</a>
+        <a class="btn @(conferenceFilter == "AFC" ? "btn-primary" : "btn-outline-primary")"
+           asp-controller="Teams" asp-action="Index" asp-route-conference="AFC" asp-route-division="@divisionFilter">AFC</a>
+        <a class="btn @(conferenceFilter == "NFC" ? "btn-primary" : "btn-outline-primary")"
+           asp-controller="Teams" asp-action="Index" asp-route-conference="NFC" asp-route-division="@divisionFilter">NFC</a>
     </div>
-    <div class="col-auto">
-        <label for="divisionId" class="form-label">Division</label>
-        <select id="divisionId" name="divisionId" class="form-select">
-            <option value="">All divisions</option>
-            @foreach (var d in (List<Division>)ViewBag.Divisions)
-            {
-                <option value="@d.divisionId" selected="@(d.divisionId == selectedDivision)">@d.divisionName</option>
-            }
-        </select>
-    </div>
-    <div class="col-auto">
-        <button type="submit" class="btn btn-primary">Filter</button>
-        <a asp-action="Index" class="btn btn-outline-secondary">Clear</a>
-    </div>
-</form>
 
-<p>
-    <a asp-action="Create" class="btn btn-success">Add team</a>
-</p>
-
-<table class="table table-striped">
-    <thead>
-        <tr>
-            <th>Team</th>
-            <th>Conference</th>
-            <th>Division</th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var team in Model)
+    <div class="btn-group mb-3" role="group" aria-label="Filter by division">
+        <a class="btn @(string.IsNullOrEmpty(divisionFilter) ? "btn-secondary" : "btn-outline-secondary")"
+           asp-controller="Teams" asp-action="Index" asp-route-conference="@conferenceFilter">All Divisions</a>
+        @foreach (var division in new[] { "North", "East", "South", "West" })
         {
-            <tr>
-                <td>@team.TeamName</td>
-                <td>@team.Conference?.ConferenceName</td>
-                <td>@team.Division?.divisionName</td>
-                <td class="text-end">
-                    <a asp-action="Details" asp-route-id="@team.Id">Details</a> |
-                    <a asp-action="Edit" asp-route-id="@team.Id">Edit</a> |
-                    <a asp-action="Delete" asp-route-id="@team.Id">Delete</a>
-                </td>
-            </tr>
+            <a class="btn @(division == divisionFilter ? "btn-secondary" : "btn-outline-secondary")"
+               asp-controller="Teams" asp-action="Index" asp-route-conference="@conferenceFilter" asp-route-division="@division">@division</a>
         }
-    </tbody>
-</table>
+    </div>
+</div>
 
-@if (!Model.Any())
-{
-    <p>No teams match this filter.</p>
-}
+<div class="table-responsive">
+    <table class="table table-striped table-hover nfl-teams-table">
+        <caption class="visually-hidden">NFL teams sorted by conference, division, and city</caption>
+        <thead class="table-dark">
+            <tr>
+                <th scope="col">Conference</th>
+                <th scope="col">Division</th>
+                <th scope="col">Team</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var team in Model)
+            {
+                <tr>
+                    <td>@team.Conference?.ConferenceName</td>
+                    <td>@team.Division?.divisionName</td>
+                    <td class="team-name-cell" style="--team-color: @(teamColors[team.TeamName ?? string.Empty])">
+                        @team.TeamName
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

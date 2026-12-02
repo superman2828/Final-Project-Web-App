@@ -1,6 +1,5 @@
-﻿using Final_Project_Web_App.Models;
+using Final_Project_Web_App.Models;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 
 namespace Final_Project_Web_App.Controllers
@@ -13,101 +12,34 @@ namespace Final_Project_Web_App.Controllers
         {
             _context = context;
         }
-        public async Task<IActionResult> Index(int? conferenceId, int? divisionId)
+
+        public IActionResult Index(string? conference, string? division)
         {
-            var teams = _context.Teams
-                .Include(t => t.Division)
-                .Include(t => t.Conference)
+            var teamsQuery = _context.Teams
+                .Include(team => team.Conference)
+                .Include(team => team.Division)
                 .AsQueryable();
 
-            if (conferenceId != null)
-                teams = teams.Where(t => t.conferenceId == conferenceId);
-            if (divisionId != null)
-                teams = teams.Where(t => t.divisionId == divisionId);
-
-            ViewBag.Conferences = await _context.Conferences.ToListAsync();
-            ViewBag.Divisions = await _context.Divisions.ToListAsync();
-            ViewBag.SelectedConference = conferenceId;
-            ViewBag.SelectedDivision = divisionId;
-
-            return View(await teams.OrderBy(t => t.TeamName).ToListAsync());
-        }
-
-        public async Task<IActionResult> Details(int id)
-        {
-            var team = await _context.Teams
-                .Include(t => t.Division)
-                .Include(t => t.Conference)
-                .FirstOrDefaultAsync(t => t.Id == id);
-            if (team == null) return NotFound();
-            return View(team);
-        }
-
-        [HttpGet]
-        public IActionResult Create()
-        {
-            LoadDropdowns();
-            return View(new Teams());
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> Create(Teams team)
-        {
-            if (ModelState.IsValid)
+            if (!string.IsNullOrWhiteSpace(conference))
             {
-                _context.Teams.Add(team);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+                teamsQuery = teamsQuery.Where(team => team.Conference!.ConferenceName == conference);
             }
-            LoadDropdowns();
-            return View(team);
-        }
 
-        [HttpGet]
-        public async Task<IActionResult> Edit(int id)
-        {
-            var team = await _context.Teams.FindAsync(id);
-            if (team == null) return NotFound();
-            LoadDropdowns();
-            return View(team);
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> Edit(Teams team)
-        {
-            if (ModelState.IsValid)
+            if (!string.IsNullOrWhiteSpace(division))
             {
-                _context.Teams.Update(team);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+                teamsQuery = teamsQuery.Where(team => team.Division!.divisionName == division);
             }
-            LoadDropdowns();
-            return View(team);
-        }
 
-        [HttpGet]
-        public async Task<IActionResult> Delete(int id)
-        {
-            var team = await _context.Teams
-                .Include(t => t.Division)
-                .Include(t => t.Conference)
-                .FirstOrDefaultAsync(t => t.Id == id);
-            if (team == null) return NotFound();
-            return View(team);
-        }
+            var teams = teamsQuery
+                .OrderBy(team => team.Conference!.ConferenceName)
+                .ThenBy(team => team.Division!.divisionId)
+                .ThenBy(team => team.TeamName)
+                .ToList();
 
-        [HttpPost]
-        public async Task<IActionResult> Delete(Teams team)
-        {
-            _context.Teams.Remove(team);
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
-        }
+            ViewData["ConferenceFilter"] = conference;
+            ViewData["DivisionFilter"] = division;
 
-        private void LoadDropdowns()
-        {
-            ViewBag.Conferences = new SelectList(_context.Conferences, "conferenceId", "ConferenceName");
-            ViewBag.Divisions = new SelectList(_context.Divisions, "divisionId", "divisionName");
+            return View(teams);
         }
     }
 }
