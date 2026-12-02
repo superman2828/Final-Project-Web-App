@@ -52,7 +52,25 @@ body {
   border-right: 0;
 }
 
-.nfl-teams-table .team-name-cell {
+.nfl-teams-table .team-name-cell,
+.nfl-schedule-table .team-name-cell {
   background-color: #f8f9fa;
   background-color: color-mix(in srgb, var(--team-color) 79%, white);
+}
+
+.nfl-schedule-table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.nfl-schedule-table th,
+.nfl-schedule-table td {
+  width: 50%;
+  border-right: 1px solid #dee2e6;
+  overflow-wrap: break-word;
+}
+
+.nfl-schedule-table th:last-child,
+.nfl-schedule-table td:last-child {
+  border-right: 0;
 }
