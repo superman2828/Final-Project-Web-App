@@ -18,10 +18,5 @@ namespace Final_Project_Web_App.Controllers
             return View();
         }
 
-        public IActionResult Privacy()
-        {
-            return View();
-        }
-
     }
 }
