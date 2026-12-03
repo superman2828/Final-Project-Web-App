@@ -74,3 +74,10 @@ body {
 .nfl-schedule-table td:last-child {
   border-right: 0;
 }
+
+@media (min-width: 576px) {
+  .about-dropdown:hover > .dropdown-menu {
+    display: block;
+    margin-top: 0;
+  }
+}
