@@ -18,16 +18,14 @@ namespace Final_Project_Web_App.Controllers
             return View();
         }
 
-<<<<<<< Updated upstream
         public IActionResult Privacy()
         {
             return View();
         }
-=======
+
         public IActionResult Nolan() => View();
         public IActionResult Jack() => View();
         public IActionResult Xuhui() => View();
->>>>>>> Stashed changes
 
     }
 }

@@ -19,8 +19,6 @@ html {
 
 body {
   margin-bottom: 60px;
-<<<<<<< Updated upstream
-=======
 }
 
 .nfl-teams-table th,
@@ -78,9 +76,8 @@ body {
 }
 
 @media (min-width: 576px) {
-    .about-dropdown:hover > .dropdown-menu {
-        display: block;
-        margin-top: 0;
-    }
->>>>>>> Stashed changes
+  .about-dropdown:hover > .dropdown-menu {
+    display: block;
+    margin-top: 0;
+  }
 }
