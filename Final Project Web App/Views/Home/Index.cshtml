@@ -2,8 +2,67 @@
     ViewData["Title"] = "Home Page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Final Project Nolan Earl, Jack Braun, Xuhui Zou</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="text-center mt-4 mb-5">
+    <h1 class="display-4">NFL Teams Explorer</h1>
+    <p class="lead">Final Project by Nolan Earl, Jack Braun, and Xuhui Zou</p>
+    <p class="text-muted">
+        Browse all 32 NFL teams, filter them by conference and division, and learn about the team behind the site.
+    </p>
 </div>
-<!-- This change is for a new branch -->
+
+<h2 class="mb-3">What's on this site</h2>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-6">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h4 class="card-title">NFL Teams</h4>
+                <p class="card-text">
+                    See every NFL team in one list. Filter by conference (AFC or NFC)
+                    and by division North, East, South, and West
+                </p>
+                <a class="btn btn-primary" asp-controller="Teams" asp-action="Index">View Teams</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h4 class="card-title">Quick Filters</h4>
+                <p class="card-text">Jump straight to a conference:</p>
+                <a class="btn btn-outline-primary me-2" asp-controller="Teams" asp-action="Index" asp-route-conferenceId="1">AFC Teams</a>
+                <a class="btn btn-outline-primary" asp-controller="Teams" asp-action="Index" asp-route-conferenceId="2">NFC Teams</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h2 class="mb-3">Our Team</h2>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card h-100 text-center shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Nolan Earl</h5>
+                <a class="btn btn-outline-secondary" asp-controller="Home" asp-action="Nolan">About Me</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 text-center shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Jack Braun</h5>
+                <a class="btn btn-outline-secondary" asp-controller="Home" asp-action="Jack">About Me</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 text-center shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Xuhui Zou</h5>
+                <a class="btn btn-outline-secondary" asp-controller="Home" asp-action="Xuhui">About Me</a>
+            </div>
+        </div>
+    </div>
+</div>
