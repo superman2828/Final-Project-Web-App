@@ -17,6 +17,7 @@
 
   <ItemGroup>
     <Folder Include="Views\Teams\" />
+    <Content Update="Data\nfl-2026-UTC.csv" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

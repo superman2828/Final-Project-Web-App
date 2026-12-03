@@ -96,6 +96,10 @@ namespace Final_Project_Web_App.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("PrimaryColor")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("TeamName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -118,6 +122,7 @@ namespace Final_Project_Web_App.Migrations
                         new
                         {
                             Id = 1,
+                            PrimaryColor = "#241773",
                             TeamName = "Baltimore Ravens",
                             conferenceId = 1,
                             divisionId = 1
@@ -125,6 +130,7 @@ namespace Final_Project_Web_App.Migrations
                         new
                         {
                             Id = 2,
+                            PrimaryColor = "#FB4F14",
                             TeamName = "Cincinnati Bengals",
                             conferenceId = 1,
                             divisionId = 1
@@ -132,6 +138,7 @@ namespace Final_Project_Web_App.Migrations
                         new
                         {
                             Id = 3,
+                            PrimaryColor = "#311D00",
                             TeamName = "Cleveland Browns",
                             conferenceId = 1,
                             divisionId = 1
@@ -139,6 +146,7 @@ namespace Final_Project_Web_App.Migrations
                         new
                         {
                             Id = 4,
+                            PrimaryColor = "#FFB612",
                             TeamName = "Pittsburgh Steelers",
                             conferenceId = 1,
                             divisionId = 1
@@ -146,6 +154,7 @@ namespace Final_Project_Web_App.Migrations
                         new
                         {
                             Id = 5,
+                            PrimaryColor = "#00338D",
                             TeamName = "Buffalo Bills",
                             conferenceId = 1,
                             divisionId = 2
@@ -153,6 +162,7 @@ namespace Final_Project_Web_App.Migrations
                         new
                         {
                             Id = 6,
+                            PrimaryColor = "#002244",
                             TeamName = "New England Patriots",
                             conferenceId = 1,
                             divisionId = 2
@@ -160,6 +170,7 @@ namespace Final_Project_Web_App.Migrations
                         new
                         {
                             Id = 7,
+                            PrimaryColor = "#125740",
                             TeamName = "New York Jets",
                             conferenceId = 1,
                             divisionId = 2
@@ -167,6 +178,7 @@ namespace Final_Project_Web_App.Migrations
                         new
                         {
                             Id = 8,
+                            PrimaryColor = "#008E97",
                             TeamName = "Miami Dolphins",
                             conferenceId = 1,
                             divisionId = 2
@@ -174,6 +186,7 @@ namespace Final_Project_Web_App.Migrations
                         new
                         {
                             Id = 9,
+                            PrimaryColor = "#03202F",
                             TeamName = "Houston Texans",
                             conferenceId = 1,
                             divisionId = 3
@@ -181,6 +194,7 @@ namespace Final_Project_Web_App.Migrations
                         new
                         {
                             Id = 10,
+                            PrimaryColor = "#006778",
                             TeamName = "Jacksonville Jaguars",
                             conferenceId = 1,
                             divisionId = 3
@@ -188,6 +202,7 @@ namespace Final_Project_Web_App.Migrations
                         new
                         {
                             Id = 11,
+                            PrimaryColor = "#4B92DB",
                             TeamName = "Tennessee Titans",
                             conferenceId = 1,
                             divisionId = 3
@@ -195,6 +210,7 @@ namespace Final_Project_Web_App.Migrations
                         new
                         {
                             Id = 12,
+                            PrimaryColor = "#002C5F",
                             TeamName = "Indianapolis Colts",
                             conferenceId = 1,
                             divisionId = 3
@@ -202,6 +218,7 @@ namespace Final_Project_Web_App.Migrations
                         new
                         {
                             Id = 13,
+                            PrimaryColor = "#FB4F14",
                             TeamName = "Denver Broncos",
                             conferenceId = 1,
                             divisionId = 4
@@ -209,6 +226,7 @@ namespace Final_Project_Web_App.Migrations
                         new
                         {
                             Id = 14,
+                            PrimaryColor = "#E31837",
                             TeamName = "Kansas City Chiefs",
                             conferenceId = 1,
                             divisionId = 4
@@ -216,6 +234,7 @@ namespace Final_Project_Web_App.Migrations
                         new
                         {
                             Id = 15,
+                            PrimaryColor = "#0080C6",
                             TeamName = "LA Chargers",
                             conferenceId = 1,
                             divisionId = 4
@@ -223,6 +242,7 @@ namespace Final_Project_Web_App.Migrations
                         new
                         {
                             Id = 16,
+                            PrimaryColor = "#A5ACAF",
                             TeamName = "Las Vegas Raiders",
                             conferenceId = 1,
                             divisionId = 4
@@ -230,6 +250,7 @@ namespace Final_Project_Web_App.Migrations
                         new
                         {
                             Id = 17,
+                            PrimaryColor = "#0B162A",
                             TeamName = "Chicago Bears",
                             conferenceId = 2,
                             divisionId = 1
@@ -237,6 +258,7 @@ namespace Final_Project_Web_App.Migrations
                         new
                         {
                             Id = 18,
+                            PrimaryColor = "#0076B6",
                             TeamName = "Detroit Lions",
                             conferenceId = 2,
                             divisionId = 1
@@ -244,6 +266,7 @@ namespace Final_Project_Web_App.Migrations
                         new
                         {
                             Id = 19,
+                            PrimaryColor = "#203731",
                             TeamName = "Green Bay Packers",
                             conferenceId = 2,
                             divisionId = 1
@@ -251,6 +274,7 @@ namespace Final_Project_Web_App.Migrations
                         new
                         {
                             Id = 20,
+                            PrimaryColor = "#4F2683",
                             TeamName = "Minnesota Vikings",
                             conferenceId = 2,
                             divisionId = 1
@@ -258,6 +282,7 @@ namespace Final_Project_Web_App.Migrations
                         new
                         {
                             Id = 21,
+                            PrimaryColor = "#0B2265",
                             TeamName = "New York Giants",
                             conferenceId = 2,
                             divisionId = 2
@@ -265,6 +290,7 @@ namespace Final_Project_Web_App.Migrations
                         new
                         {
                             Id = 22,
+                            PrimaryColor = "#004C54",
                             TeamName = "Philadelphia Eagles",
                             conferenceId = 2,
                             divisionId = 2
@@ -272,6 +298,7 @@ namespace Final_Project_Web_App.Migrations
                         new
                         {
                             Id = 23,
+                            PrimaryColor = "#5A1414",
                             TeamName = "Washington Commanders",
                             conferenceId = 2,
                             divisionId = 2
@@ -279,6 +306,7 @@ namespace Final_Project_Web_App.Migrations
                         new
                         {
                             Id = 24,
+                            PrimaryColor = "#003594",
                             TeamName = "Dallas Cowboys",
                             conferenceId = 2,
                             divisionId = 2
@@ -286,6 +314,7 @@ namespace Final_Project_Web_App.Migrations
                         new
                         {
                             Id = 25,
+                            PrimaryColor = "#A71930",
                             TeamName = "Atlanta Falcons",
                             conferenceId = 2,
                             divisionId = 3
@@ -293,6 +322,7 @@ namespace Final_Project_Web_App.Migrations
                         new
                         {
                             Id = 26,
+                            PrimaryColor = "#0085CA",
                             TeamName = "Carolina Panthers",
                             conferenceId = 2,
                             divisionId = 3
@@ -300,6 +330,7 @@ namespace Final_Project_Web_App.Migrations
                         new
                         {
                             Id = 27,
+                            PrimaryColor = "#D3BC8D",
                             TeamName = "New Orleans Saints",
                             conferenceId = 2,
                             divisionId = 3
@@ -307,6 +338,7 @@ namespace Final_Project_Web_App.Migrations
                         new
                         {
                             Id = 28,
+                            PrimaryColor = "#D50A0A",
                             TeamName = "Tampa Bay Buccaneers",
                             conferenceId = 2,
                             divisionId = 3
@@ -314,6 +346,7 @@ namespace Final_Project_Web_App.Migrations
                         new
                         {
                             Id = 29,
+                            PrimaryColor = "#97233F",
                             TeamName = "Arizona Cardinals",
                             conferenceId = 2,
                             divisionId = 4
@@ -321,6 +354,7 @@ namespace Final_Project_Web_App.Migrations
                         new
                         {
                             Id = 30,
+                            PrimaryColor = "#003594",
                             TeamName = "Los Angeles Rams",
                             conferenceId = 2,
                             divisionId = 4
@@ -328,6 +362,7 @@ namespace Final_Project_Web_App.Migrations
                         new
                         {
                             Id = 31,
+                            PrimaryColor = "#AA0000",
                             TeamName = "San Francisco 49ers",
                             conferenceId = 2,
                             divisionId = 4
@@ -335,6 +370,7 @@ namespace Final_Project_Web_App.Migrations
                         new
                         {
                             Id = 32,
+                            PrimaryColor = "#69BE28",
                             TeamName = "Seattle Seahawks",
                             conferenceId = 2,
                             divisionId = 4

@@ -10,6 +10,9 @@ namespace Final_Project_Web_App.Models
         [Required(ErrorMessage = "Please enter a team name.")]
         public string? TeamName { get; set; }
 
+        [Required]
+        public string PrimaryColor { get; set; } = string.Empty;
+
         
         public int? divisionId { get; set; }
 
